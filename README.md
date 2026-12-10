@@ -2,6 +2,10 @@
 
 An end-to-end retail analytics project using Python, SQL, machine learning, and Power BI. It analyzes daily sales across Rossmann stores and compares forecast models with a previous-week baseline.
 
+## Latest refreshed release
+
+[Download the Rossmann model refresh pack](https://github.com/UtsavThakur0208/Rossmann-Sales-Forecasting-and-Analytics/releases/tag/rossmann-model-refresh-2026-12). It includes the trained XGBoost model, model comparison metrics, feature importance, holdout predictions, and the model evaluation PDF.
+
 ## Project highlights
 
 - Clean and join the Kaggle sales and store files.
@@ -17,6 +21,7 @@ Rossmann-Sales-Forecasting-and-Analytics/
 ├── DashBoard/
 │   ├── RossMann DashBoard.pbix
 │   ├── RossMann DashBoard.pdf
+│   ├── Rossmann_Model_Evaluation.pdf
 │   └── ScreenShots/
 ├── Data/
 │   ├── Raw/                       # train.csv downloaded; store.csv included
@@ -55,7 +60,7 @@ jupyter notebook
 
 Run the notebooks in order. The cleaning notebook creates `Data/Processed/cleaned_sales.csv`; the EDA, SQL, and forecasting notebooks read that file. The forecasting notebook writes the selected model, performance table, feature importance, and holdout predictions under `Model/`.
 
-Open the dashboard in Power BI Desktop at `DashBoard/RossMann DashBoard.pbix`. The checked-in Power BI export is `DashBoard/RossMann DashBoard.pdf`; both are older snapshots. `DashBoard/Rossmann_Model_Evaluation.pdf` is the refreshed model evaluation report and is not a Power BI dashboard export.
+Open the dashboard in Power BI Desktop at `DashBoard/RossMann DashBoard.pbix`. The PBIX and `DashBoard/RossMann DashBoard.pdf` are older snapshots. `DashBoard/Rossmann_Model_Evaluation.pdf` contains the refreshed model evaluation; it is not a Power BI dashboard export. Use the CSV files in the release pack to refresh the PBIX in Power BI Desktop.
 
 ## Forecast evaluation
 
