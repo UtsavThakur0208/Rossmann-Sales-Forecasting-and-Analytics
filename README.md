@@ -328,3 +328,7 @@ LinkedIn: https://linkedin.com/in/utsavthakur01
 ---
 
 # ⭐ If you found this project useful, consider giving it a star!
+
+UPDATE!!!!!
+
+Refreshed Rossmann model and Power BI data pack. Includes the model, metrics, feature importance, holdout predictions, and evaluation PDF.
