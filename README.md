@@ -19,7 +19,7 @@ Rossmann-Sales-Forecasting-and-Analytics/
 │   ├── RossMann DashBoard.pdf
 │   └── ScreenShots/
 ├── Data/
-│   ├── Raw/                       # Downloaded Kaggle files; not committed
+│   ├── Raw/                       # train.csv downloaded; store.csv included
 │   └── Processed/                 # Created by the cleaning notebook
 ├── Model/
 │   ├── rossmann_sales_forecasting.pkl
@@ -35,14 +35,14 @@ Rossmann-Sales-Forecasting-and-Analytics/
 
 ## Dataset
 
-The original [Rossmann Store Sales dataset](https://www.kaggle.com/competitions/rossmann-store-sales) is not included. Download `train.csv` and `store.csv` and place them here:
+The Kaggle training file `train.csv` is not included. The repository includes `Data/Raw/store.csv`. Download `train.csv` from the [Rossmann Store Sales competition](https://www.kaggle.com/competitions/rossmann-store-sales) and place it here:
 
 ```text
 Data/Raw/train.csv
 Data/Raw/store.csv
 ```
 
-The test competition file is not required for this historical holdout evaluation.
+The test competition file is not required for this historical holdout evaluation. The notebook assumes `Open`, promotions, calendar, holiday, and store attributes are known when each daily forecast is issued.
 
 ## Run from the repository root
 
