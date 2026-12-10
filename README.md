@@ -57,13 +57,19 @@ Open the dashboard in Power BI Desktop at `DashBoard/RossMann DashBoard.pbix`. T
 
 ## Forecast evaluation
 
-The forecasting notebook now:
+The model was rerun on the full training dataset (1,017,209 rows). Dates through **2015-01-23** were used for training; **2015-01-24 through 2015-07-31** were held out by whole calendar date.
 
-- Holds out whole calendar dates in chronological order.
-- Compares the ML candidates against a same-store, same-weekday previous-week baseline.
-- Selects the ML candidate with the lowest open-day MAE, while also reporting overall MAE, RMSE, and R².
+| Model | MAE | RMSE | R² | Open-day MAE |
+|---|---:|---:|---:|---:|
+| XGBoost | 846.52 | 1244.38 | 0.8960 | **965.36** |
+| Decision Tree | 852.20 | 1389.69 | 0.8703 | 1025.72 |
+| Random Forest | 1267.39 | 1914.65 | 0.7538 | 1525.46 |
+| Linear Regression | 1703.62 | 2451.44 | 0.5964 | 1942.60 |
+| Previous-week same-weekday baseline | 2097.19 | 3154.73 | 0.3316 | 2248.32 |
 
-**The previous published scores used the old row-based split and should not be quoted as results of this evaluation.** The saved model and Power BI dashboard are existing artifacts; rerun the notebook and refresh the dashboard before presenting updated scores.
+The notebook selects the ML model by the lowest open-day MAE. XGBoost's open-day MAE is about **57% lower** than the previous-week baseline on this holdout. The baseline assumes a daily rolling forecast with the previous week's actual sales available. The evaluation also assumes `Open`, promotions, holidays, calendar features, and store attributes are known when each forecast is issued; same-day `Customers` is excluded.
+
+The selected XGBoost model is saved compressed as `Model/rossmann_sales_forecasting.pkl`; the full metric table is in `Model/model_performance.csv`. The checked-in Power BI PBIX and PDF are older snapshots and have not yet been refreshed with these results.
 
 ## Tools
 
