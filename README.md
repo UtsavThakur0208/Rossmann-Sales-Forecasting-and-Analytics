@@ -1,334 +1,83 @@
-# 🏪 Rossmann Store Sales Analytics & Forecasting
+# Rossmann Store Sales Analytics & Forecasting
 
-> An end-to-end Data Science project that combines **Python**, **SQL**, **Machine Learning**, and **Power BI** to analyze historical Rossmann store sales and build an interactive business intelligence dashboard.
+An end-to-end retail analytics project using Python, SQL, machine learning, and Power BI. It analyzes daily sales across Rossmann stores and compares forecast models with a previous-week baseline.
 
----
+## Latest refreshed release
 
-## 📌 Project Overview
+[Download the Rossmann model refresh pack](https://github.com/UtsavThakur0208/Rossmann-Sales-Forecasting-and-Analytics/releases/tag/rossmann-model-refresh-2026-12). It includes the trained XGBoost model, model comparison metrics, feature importance, holdout predictions, and the model evaluation PDF.
 
-Retail businesses generate massive amounts of sales data every day. Understanding this data can help managers optimize promotions, inventory, staffing, and overall business strategy.
+## Project highlights
 
-This project analyzes the **Rossmann Store Sales Dataset** by performing:
+- Clean and join the Kaggle sales and store files.
+- Explore sales, customer, promotion, holiday, and store patterns.
+- Run SQL business analysis.
+- Compare regression models with a same-store, same-weekday baseline.
+- Explore results in a multi-page Power BI dashboard.
 
-- Data Cleaning & Preprocessing
-- Exploratory Data Analysis (EDA)
-- SQL Business Analysis
-- Feature Engineering
-- Machine Learning Sales Forecasting
-- Interactive Power BI Dashboard Development
-
----
-
-# 📊 Dashboard Pages
-
-## 📈 Executive Overview
-
-Provides a high-level summary of business performance.
-
-### Features
-
-- Total Revenue
-- Average Sales
-- Total Customers
-- Total Stores
-- Average Customers
-- Monthly Revenue Trend
-
----
-
-## 🏬 Store Performance
-
-Analyzes store-level performance.
-
-### Features
-
-- Top 10 Stores by Revenue
-- Revenue by Store Type
-- Revenue by Assortment
-
----
-
-## 👥 Customer & Promotion Analysis
-
-Analyzes customer behavior and promotion effectiveness.
-
-### Features
-
-- Promotion vs No Promotion
-- Average Sales by State Holiday
-- Monthly Customer Trend
-- Sales vs Customers Relationship
-
----
-
-## 🤖 Machine Learning & Forecasting
-
-Compares forecasting models and evaluates prediction quality.
-
-### Features
-
-- Best Performing Model
-- R² Score Comparison
-- Actual vs Predicted Sales
-- Feature Importance
-- Residual Analysis
-
----
-
-# 🛠️ Tech Stack
-
-| Category | Tools |
-|-----------|-------|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn, Power BI |
-| Machine Learning | Scikit-Learn, XGBoost |
-| Database | SQL |
-| Notebook | Jupyter Notebook |
-
----
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
-Rossmann-Store-Sales-Analytics
-│
-├── Dashboard
-│   ├── Rossmann_Dashboard.pbix
-│   ├── Rossmann_Dashboard.pdf
-│   └── Screenshots
-│       ├── Executive_Overview.png
-│       ├── Store_Performance.png
-│       ├── Customer_Promotion_Analysis.png
-│       └── Machine_Learning.png
-│
-├── Data
-│   ├── Raw
-│   │   └── store.csv
-│   └── Processed
-│       └── cleaned_sales_sample.csv
-│
-├── Notebooks
+Rossmann-Sales-Forecasting-and-Analytics/
+├── DashBoard/
+│   ├── RossMann DashBoard.pbix
+│   ├── RossMann DashBoard.pdf
+│   ├── Rossmann_Model_Evaluation.pdf
+│   └── ScreenShots/
+├── Data/
+│   ├── Raw/                       # train.csv downloaded; store.csv included
+│   └── Processed/                 # Created by the cleaning notebook
+├── Model/
+│   ├── rossmann_sales_forecasting.pkl
+│   ├── model_performance.csv      # Model and baseline scores
+│   ├── feature_importance.csv     # XGBoost feature importance
+│   └── test_predictions.csv       # Holdout predictions and residuals
+├── NoteBooks/
 │   ├── 01_Data_Cleaning.ipynb
 │   ├── 02_Exploratory_Data_Analysis.ipynb
 │   ├── 03_SQL_Business_Analysis.ipynb
 │   └── 04_Machine_Learning_Sales_Forecasting.ipynb
-│
-├── Models
-│   ├── Model_Performance.csv
-│   ├── Actual_vs_Predicted.png
-│   ├── Feature_Importance.png
-│   └── Residual_Distribution.png
-│
-├── Images
-│   ├── Rossmann_Logo.png
-│   └── Project_Banner.png
-│
 ├── requirements.txt
-├── LICENSE
-├── .gitignore
 └── README.md
 ```
----
 
-# 📊 Machine Learning Models
+## Dataset
 
-The following regression models were trained and evaluated.
+The Kaggle training file `train.csv` is not included. The repository includes `Data/Raw/store.csv`. Download `train.csv` from the [Rossmann Store Sales competition](https://www.kaggle.com/competitions/rossmann-store-sales) and place it here:
 
-| Model | R² Score | RMSE | MAE |
-|--------|---------:|------:|------:|
-| Linear Regression | 0.5963 | 2455.39 | 1702.65 |
-| Decision Tree | 0.8818 | 1328.51 | 819.84 |
-| XGBoost | 0.9018 | 1210.80 | 815.29 |
-| ⭐ Random Forest | **0.9067** | **1180.31** | **733.50** |
-
----
-
-# 🔍 Feature Engineering
-
-Several new features were engineered to improve model performance.
-
-Examples include:
-
-- Competition Duration
-- Promo Duration
-- Is Weekend
-- Month
-- Week of Year
-- Competition Availability
-- Holiday Encoding
-- Store Type Encoding
-- Assortment Encoding
-
----
-
-# 📊 Exploratory Data Analysis
-
-The dataset was analyzed to understand:
-
-- Sales Distribution
-- Customer Trends
-- Promotion Effectiveness
-- Holiday Impact
-- Store Type Performance
-- Correlation Between Sales and Customers
-
----
-
-# 💡 Key Business Insights
-
-### 📌 Revenue
-
-- Total Revenue exceeded **₹5.87 Billion**.
-- Store Type **A** generated the highest revenue.
-
----
-
-### 📌 Promotions
-
-Stores running promotional campaigns generated significantly higher average sales compared to non-promotional days.
-
----
-
-### 📌 Customers
-
-Sales showed a strong positive relationship with customer footfall, indicating customer traffic is a primary revenue driver.
-
----
-
-### 📌 Assortment
-
-Assortment Types **A** and **C** contributed almost the entire revenue share.
-
----
-
-### 📌 Machine Learning
-
-Among all regression models, **Random Forest** achieved the highest forecasting accuracy with:
-
-- R² = **0.9067**
-- RMSE = **1180.31**
-- MAE = **733.50**
-
-making it the best-performing model for future sales prediction.
-
----
-
-# 🚀 How to Run
-
-## Clone Repository
-
-```bash
-git clone https://github.com/UtsavThakur0208/Rossmann-Store-Sales-Analytics.git
+```text
+Data/Raw/train.csv
+Data/Raw/store.csv
 ```
 
----
+The test competition file is not required for this historical holdout evaluation. The notebook assumes `Open`, promotions, calendar, holiday, and store attributes are known when each daily forecast is issued.
 
-## Install Requirements
+## Run from the repository root
 
 ```bash
 pip install -r requirements.txt
-```
-
----
-
-## Run Notebook
-
-```bash
 jupyter notebook
 ```
 
----
+Run the notebooks in order. The cleaning notebook creates `Data/Processed/cleaned_sales.csv`; the EDA, SQL, and forecasting notebooks read that file. The forecasting notebook writes the selected model, performance table, feature importance, and holdout predictions under `Model/`.
 
-## Open Dashboard
+Open the dashboard in Power BI Desktop at `DashBoard/RossMann DashBoard.pbix`. The PBIX and `DashBoard/RossMann DashBoard.pdf` are older snapshots. `DashBoard/Rossmann_Model_Evaluation.pdf` contains the refreshed model evaluation; it is not a Power BI dashboard export. Use the CSV files in the release pack to refresh the PBIX in Power BI Desktop.
 
-Open the following file using **Microsoft Power BI Desktop**
+## Forecast evaluation
 
-```
-powerbi/Rossmann_Dashboard.pbix
-```
+The model was rerun on the full training dataset (1,017,209 rows). Dates through **2015-01-23** were used for training; **2015-01-24 through 2015-07-31** were held out by whole calendar date.
 
----
+| Model | MAE | RMSE | R² | Open-day MAE |
+|---|---:|---:|---:|---:|
+| XGBoost | 846.52 | 1244.38 | 0.8960 | **965.36** |
+| Decision Tree | 852.20 | 1389.69 | 0.8703 | 1025.72 |
+| Random Forest | 1267.39 | 1914.65 | 0.7538 | 1525.46 |
+| Linear Regression | 1703.62 | 2451.44 | 0.5964 | 1942.60 |
+| Previous-week same-weekday baseline | 2097.19 | 3154.73 | 0.3316 | 2248.32 |
 
-# 📌 Dataset
+The notebook selects the ML model by the lowest open-day MAE. XGBoost's open-day MAE is about **57% lower** than the previous-week baseline on this holdout. The baseline assumes a daily rolling forecast with the previous week's actual sales available. The evaluation also assumes `Open`, promotions, holidays, calendar features, and store attributes are known when each forecast is issued; same-day `Customers` is excluded.
 
-Rossmann Store Sales Dataset
+The selected XGBoost model is saved compressed as `Model/rossmann_sales_forecasting.pkl`. The metric table, feature importance, and holdout predictions are in `Model/model_performance.csv`, `Model/feature_importance.csv`, and `Model/test_predictions.csv`. The refreshed model evaluation is in `DashBoard/Rossmann_Model_Evaluation.pdf`; the Power BI PBIX and its exported PDF still need a refresh in Power BI Desktop.
 
-Contains:
+## Tools
 
-- Daily Sales
-- Customers
-- Promotions
-- Holidays
-- Store Information
-- Competition Details
-
----
-
-# 📚 Skills Demonstrated
-
-✔ Data Cleaning
-
-✔ Feature Engineering
-
-✔ SQL Analysis
-
-✔ Data Visualization
-
-✔ Business Intelligence
-
-✔ Machine Learning
-
-✔ Model Evaluation
-
-✔ Power BI Dashboard Development
-
-✔ Business Storytelling
-
----
-
-# 📷 Future Improvements
-
-- Deploy forecasting model using Streamlit
-- Build real-time sales prediction API
-- Add interactive forecasting in Power BI
-- Incorporate time-series forecasting models (Prophet/LSTM)
-
----
-## 📂 Dataset
-
-The original **Rossmann Store Sales dataset** is **not included** in this repository because it exceeds GitHub's file size limit.
-
-You can download the dataset from the official Kaggle competition:
-
-🔗 https://www.kaggle.com/competitions/rossmann-store-sales
-
-After downloading, place the following files in the `Data/Raw/` directory:
-
-```text
-Data/
-└── Raw/
-    ├── train.csv
-    ├── test.csv
-    └── store.csv
-```
-
-The notebooks in this repository are designed to work with the original dataset after it is placed in the appropriate directory.
-
-# 👨‍💻 Author
-
-**Utsav Thakur**
-
-B.Sc. Data Science | DIT University
-
-GitHub: https://github.com/UtsavThakur0208
-
-LinkedIn: https://linkedin.com/in/utsavthakur01
-
----
-
-# ⭐ If you found this project useful, consider giving it a star!
-
-UPDATE!!!!!
-
-Refreshed Rossmann model and Power BI data pack. Includes the model, metrics, feature importance, holdout predictions, and evaluation PDF.
+Python, Pandas, NumPy, scikit-learn, XGBoost, SQL, Jupyter, Power BI, and DAX.
