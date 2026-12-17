@@ -62,6 +62,16 @@ Run the notebooks in order. The cleaning notebook creates `Data/Processed/cleane
 
 Open the dashboard in Power BI Desktop at `DashBoard/RossMann DashBoard.pbix`. The PBIX and `DashBoard/RossMann DashBoard.pdf` are older snapshots. `DashBoard/Rossmann_Model_Evaluation.pdf` contains the refreshed model evaluation; it is not a Power BI dashboard export. Use the CSV files in the release pack to refresh the PBIX in Power BI Desktop.
 
+## Explore forecasting errors without Power BI
+
+Open [Forecast Review](DashBoard/Forecast_Review.html) locally after generating it:
+
+```bash
+python tools/build_forecast_review.py
+```
+
+The standalone report shows the published baseline comparison, then ranks stores by average absolute error for any selected month, with a minimum sample filter. It uses the committed holdout predictions. Store and month views use every exported open day, while the published comparison uses only rows with available previous-week sales. The report does not retrain the model or refresh the PBIX.
+
 ## Forecast evaluation
 
 The model was rerun on the full training dataset (1,017,209 rows). Dates through **2015-01-23** were used for training; **2015-01-24 through 2015-07-31** were held out by whole calendar date.
